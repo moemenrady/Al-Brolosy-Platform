@@ -520,6 +520,15 @@
                 </a>
             </li>
 
+            <li class="menu-item {{ request()->routeIs('admin.umrah.*') ? 'active' : '' }}">
+                <a href="{{ route('admin.umrah.index') }}" class="menu-link" style="color: var(--gold); font-weight: 700;">
+                    <div class="menu-title">
+                        <i class="fa-solid fa-kaaba menu-icon" style="color: var(--gold);"></i>
+                        <span>قرعة عمرة رمضان ✦</span>
+                    </div>
+                </a>
+            </li>
+
             <div class="menu-divider"></div>
 
             <li class="menu-item has-submenu {{ request()->routeIs('admin.projects.*', 'admin.units.*', 'admin.sectors.*', 'admin.payment-plans.*') ? 'open active' : '' }}">

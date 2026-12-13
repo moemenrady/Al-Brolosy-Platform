@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Admin\ConciergeStepController;
 use App\Http\Controllers\Admin\SmartCardController;
 use App\Http\Controllers\Admin\AssetController;
+use App\Http\Controllers\Admin\UmrahController;
 use App\Http\Controllers\ClientInterestController;
 use Illuminate\Support\Facades\Route;
 
@@ -108,4 +109,13 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->name('admin.')->group(fun
     Route::post('assets/reset/{key}', [AssetController::class, 'reset'])->name('assets.reset');
     Route::get('hero', [AssetController::class, 'index'])->name('hero.edit');
     Route::post('hero', [AssetController::class, 'update'])->name('hero.update');
+
+    // إدارة قرعة عمرة رمضان
+    Route::get('umrah', [UmrahController::class, 'index'])->name('umrah.index');
+    Route::post('umrah/toggle-active', [UmrahController::class, 'toggleActive'])->name('umrah.toggle-active');
+    Route::post('umrah/draw-winner', [UmrahController::class, 'drawWinner'])->name('umrah.draw-winner');
+    Route::get('umrah/export', [UmrahController::class, 'export'])->name('umrah.export');
+    Route::patch('umrah/{registration}/status', [UmrahController::class, 'updateStatus'])->name('umrah.status');
+    Route::delete('umrah/{registration}', [UmrahController::class, 'destroy'])->name('umrah.destroy');
 });
+
