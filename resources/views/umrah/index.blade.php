@@ -18,16 +18,19 @@
 
     <style>
         :root {
-            --emerald-deep: #061812;
-            --emerald-card: #0b241c;
-            --emerald-soft: #12352a;
+            --brand-deep: #24070c;
+            --brand-burgundy: #5e1b24;
+            --brand-card: #3b0d14;
+            --brand-card-dark: #29080e;
+            --brand-soft: #4e141d;
+            --brand-crimson: #B40000;
             --gold: #d7b64a;
             --gold-light: #f0d77b;
-            --gold-muted: rgba(215, 182, 74, 0.22);
+            --gold-muted: rgba(215, 182, 74, 0.25);
             --cream: #f7f3e8;
-            --text-muted: #b8c7bf;
+            --warm-beige: #E4DCC7;
+            --text-muted: #d6bfc3;
             --danger: #ef4444;
-            --success: #22c55e;
         }
 
         * {
@@ -38,7 +41,8 @@
 
         body {
             font-family: 'Cairo', sans-serif;
-            background-color: var(--emerald-deep);
+            background-color: var(--brand-deep);
+            background-image: radial-gradient(ellipse at top center, rgba(94, 27, 36, 0.72) 0%, rgba(36, 7, 12, 1) 65%);
             color: var(--cream);
             min-height: 100vh;
             line-height: 1.7;
@@ -51,24 +55,91 @@
             position: fixed;
             inset: 0;
             z-index: 0;
-            opacity: 0.06;
+            opacity: 0.065;
             pointer-events: none;
-            background-image: radial-gradient(var(--gold) 1px, transparent 1px),
-                              radial-gradient(var(--gold) 1px, var(--emerald-deep) 1px);
-            background-size: 40px 40px;
-            background-position: 0 0, 20px 20px;
+            background-image:
+                radial-gradient(var(--gold) 1px, transparent 1px),
+                radial-gradient(var(--gold) 1px, transparent 1px);
+            background-size: 44px 44px;
+            background-position: 0 0, 22px 22px;
         }
 
         .bg-glow {
             position: fixed;
-            top: -180px;
+            top: -190px;
             left: 50%;
             transform: translateX(-50%);
-            width: 800px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(215, 182, 74, 0.16) 0%, rgba(6, 24, 18, 0) 70%);
+            width: 860px;
+            height: 520px;
+            background: radial-gradient(circle, rgba(215, 182, 74, 0.16) 0%, rgba(180, 0, 0, 0.12) 40%, rgba(36, 7, 12, 0) 72%);
             z-index: 0;
             pointer-events: none;
+        }
+
+        /* Subtle Ramadan Hanging Lanterns & Twinkling Stars */
+        .ramadan-decor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 220px;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .lantern-wrap {
+            position: absolute;
+            top: -4px;
+            transform-origin: top center;
+            animation: lantern-sway 5.5s ease-in-out infinite;
+            opacity: 0.72;
+            filter: drop-shadow(0 6px 18px rgba(215, 182, 74, 0.25));
+        }
+
+        .lantern-wrap.left {
+            left: max(18px, 5vw);
+            animation-delay: -1.2s;
+        }
+
+        .lantern-wrap.right {
+            right: max(18px, 5vw);
+            animation-delay: -3.1s;
+        }
+
+        @keyframes lantern-sway {
+            0%, 100% { transform: rotate(-2.2deg); }
+            50% { transform: rotate(2.2deg); }
+        }
+
+        .ramadan-stars {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .star-dot {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--gold-light);
+            opacity: 0.35;
+            animation: star-twinkle 4s ease-in-out infinite;
+        }
+
+        @keyframes star-twinkle {
+            0%, 100% { opacity: 0.18; transform: scale(0.9); }
+            50% { opacity: 0.65; transform: scale(1.25); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .lantern-wrap,
+            .star-dot {
+                animation: none !important;
+            }
         }
 
         .page-container {
@@ -91,12 +162,13 @@
             gap: 8px;
             padding: 6px 18px;
             border-radius: 999px;
-            background: rgba(215, 182, 74, 0.12);
-            border: 1px solid rgba(215, 182, 74, 0.35);
+            background: rgba(94, 27, 36, 0.75);
+            border: 1px solid rgba(215, 182, 74, 0.42);
             color: var(--gold-light);
             font-size: 0.88rem;
             font-weight: 700;
             margin-bottom: 1.25rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
         }
 
         .logo-wrapper {
@@ -107,12 +179,11 @@
         }
 
         .logo-box {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--gold-muted);
+            background: var(--brand-burgundy);
+            border: 1px solid rgba(215, 182, 74, 0.38);
             border-radius: 20px;
-            padding: 14px 28px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
-            backdrop-filter: blur(8px);
+            padding: 16px 32px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
 
         .logo-box img {
@@ -125,9 +196,28 @@
         .ramadan-bismillah {
             font-family: 'Amiri', serif;
             color: var(--gold-light);
-            font-size: 1.35rem;
-            margin-bottom: 0.5rem;
+            font-size: 1.38rem;
+            margin-bottom: 0.45rem;
             letter-spacing: 0.5px;
+        }
+
+        .ramadan-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 0 auto 0.85rem;
+            max-width: 260px;
+            color: var(--gold);
+            opacity: 0.75;
+        }
+
+        .ramadan-divider::before,
+        .ramadan-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
         }
 
         .hero-title {
@@ -160,8 +250,8 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.09);
+            background: rgba(94, 27, 36, 0.45);
+            border: 1px solid rgba(215, 182, 74, 0.22);
             padding: 6px 14px;
             border-radius: 10px;
             font-size: 0.85rem;
@@ -174,11 +264,11 @@
 
         /* Main Card */
         .main-card {
-            background: linear-gradient(180deg, rgba(14, 43, 33, 0.95) 0%, rgba(9, 29, 22, 0.98) 100%);
-            border: 1px solid rgba(215, 182, 74, 0.28);
+            background: linear-gradient(180deg, rgba(68, 16, 24, 0.96) 0%, rgba(41, 8, 14, 0.98) 100%);
+            border: 1px solid rgba(215, 182, 74, 0.3);
             border-radius: 24px;
             padding: clamp(1.5rem, 4vw, 2.5rem);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
             position: relative;
             overflow: hidden;
         }
@@ -190,7 +280,7 @@
             left: 0;
             right: 0;
             height: 4px;
-            background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+            background: linear-gradient(90deg, var(--brand-crimson), var(--gold), var(--gold-light), var(--gold), var(--brand-crimson));
         }
 
         .card-section-title {
@@ -202,7 +292,7 @@
             color: var(--gold-light);
             margin-bottom: 1.5rem;
             padding-bottom: 0.85rem;
-            border-bottom: 1px solid rgba(215, 182, 74, 0.16);
+            border-bottom: 1px solid rgba(215, 182, 74, 0.18);
         }
 
         /* Form Grid */
@@ -237,7 +327,7 @@
 
         .form-control {
             width: 100%;
-            background: rgba(6, 20, 15, 0.85);
+            background: rgba(34, 7, 12, 0.85);
             border: 1px solid rgba(215, 182, 74, 0.25);
             border-radius: 12px;
             padding: 0.8rem 1rem;
@@ -248,7 +338,7 @@
         }
 
         .form-control::placeholder {
-            color: #6e877b;
+            color: #9e7c81;
         }
 
         .form-control:focus {
@@ -258,7 +348,7 @@
         }
 
         select.form-control option {
-            background: #0b241c;
+            background: var(--brand-card);
             color: #ffffff;
         }
 
@@ -286,7 +376,7 @@
             gap: 8px;
             padding: 0.75rem;
             border-radius: 12px;
-            background: rgba(6, 20, 15, 0.85);
+            background: rgba(34, 7, 12, 0.85);
             border: 1px solid rgba(215, 182, 74, 0.22);
             color: var(--text-muted);
             font-weight: 600;
@@ -295,7 +385,7 @@
         }
 
         .radio-card input:checked + .radio-card-box {
-            background: rgba(215, 182, 74, 0.16);
+            background: rgba(94, 27, 36, 0.85);
             border-color: var(--gold);
             color: var(--gold-light);
             box-shadow: 0 0 0 1px var(--gold);
@@ -307,8 +397,8 @@
             gap: 10px;
             padding: 1rem;
             border-radius: 12px;
-            background: rgba(215, 182, 74, 0.07);
-            border: 1px solid rgba(215, 182, 74, 0.2);
+            background: rgba(94, 27, 36, 0.38);
+            border: 1px solid rgba(215, 182, 74, 0.22);
             font-size: 0.88rem;
             color: var(--text-muted);
             cursor: pointer;
@@ -325,10 +415,10 @@
         .btn-submit {
             width: 100%;
             padding: 1rem 1.5rem;
-            border: none;
+            border: 1px solid rgba(240, 215, 123, 0.4);
             border-radius: 14px;
             background: linear-gradient(135deg, #c6a136 0%, #ead078 50%, #c6a136 100%);
-            color: #071913;
+            color: #24070c;
             font-family: 'Cairo', sans-serif;
             font-size: 1.08rem;
             font-weight: 800;
@@ -343,7 +433,7 @@
 
         .btn-submit:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 14px 34px rgba(215, 182, 74, 0.38);
+            box-shadow: 0 14px 34px rgba(215, 182, 74, 0.4);
         }
 
         .btn-submit:disabled {
@@ -363,8 +453,8 @@
         }
 
         .alert-error {
-            background: rgba(239, 68, 68, 0.14);
-            border: 1px solid rgba(239, 68, 68, 0.4);
+            background: rgba(180, 0, 0, 0.22);
+            border: 1px solid rgba(239, 68, 68, 0.48);
             color: #fecaca;
         }
 
@@ -391,13 +481,14 @@
             height: 76px;
             margin: 0 auto 1.25rem;
             border-radius: 50%;
-            background: rgba(34, 197, 94, 0.14);
-            border: 2px solid rgba(34, 197, 94, 0.45);
+            background: rgba(215, 182, 74, 0.15);
+            border: 2px solid var(--gold);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 2rem;
-            color: #4ade80;
+            color: var(--gold-light);
+            box-shadow: 0 0 24px rgba(215, 182, 74, 0.22);
         }
 
         .ticket-title {
@@ -417,7 +508,7 @@
         .ticket-box {
             max-width: 440px;
             margin: 0 auto 1.5rem;
-            background: rgba(6, 20, 15, 0.9);
+            background: rgba(34, 7, 12, 0.92);
             border: 1.5px dashed var(--gold);
             border-radius: 18px;
             padding: 1.35rem;
@@ -473,8 +564,8 @@
         /* Winners Banner */
         .winners-section {
             margin-top: 1.75rem;
-            background: rgba(215, 182, 74, 0.08);
-            border: 1px solid rgba(215, 182, 74, 0.28);
+            background: rgba(94, 27, 36, 0.42);
+            border: 1px solid rgba(215, 182, 74, 0.3);
             border-radius: 18px;
             padding: 1.25rem;
         }
@@ -494,7 +585,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 0.65rem 0.9rem;
-            background: rgba(6, 20, 15, 0.75);
+            background: rgba(34, 7, 12, 0.8);
             border-radius: 10px;
             margin-bottom: 0.5rem;
             font-size: 0.9rem;
@@ -529,12 +620,56 @@
             .ticket-details {
                 grid-template-columns: 1fr;
             }
+            .lantern-wrap {
+                opacity: 0.42;
+                transform: scale(0.75);
+            }
         }
     </style>
 </head>
 <body>
     <div class="bg-pattern"></div>
     <div class="bg-glow"></div>
+
+    <!-- Subtle Ramadan Twinkling Stars -->
+    <div class="ramadan-stars" aria-hidden="true">
+        <span class="star-dot" style="top: 8%; left: 14%; animation-delay: 0s;"></span>
+        <span class="star-dot" style="top: 15%; left: 82%; animation-delay: 1.2s;"></span>
+        <span class="star-dot" style="top: 26%; left: 22%; animation-delay: 2.1s;"></span>
+        <span class="star-dot" style="top: 32%; left: 91%; animation-delay: 0.7s;"></span>
+        <span class="star-dot" style="top: 19%; left: 64%; animation-delay: 1.8s;"></span>
+        <span class="star-dot" style="top: 11%; left: 37%; animation-delay: 2.9s;"></span>
+    </div>
+
+    <!-- Subtle Hanging Ramadan Lanterns -->
+    <div class="ramadan-decor" aria-hidden="true">
+        <div class="lantern-wrap left">
+            <svg width="46" height="128" viewBox="0 0 46 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="23" y1="0" x2="23" y2="42" stroke="#d7b64a" stroke-width="1.4" stroke-dasharray="2 2"/>
+                <circle cx="23" cy="45" r="3.5" stroke="#d7b64a" stroke-width="1.4"/>
+                <path d="M15 54C15 50 18.5 48 23 48C27.5 48 31 50 31 54H15Z" fill="#d7b64a" fill-opacity="0.85"/>
+                <path d="M11 54H35L39 66L33 96H13L7 66L11 54Z" fill="#5e1b24" fill-opacity="0.85" stroke="#d7b64a" stroke-width="1.5"/>
+                <path d="M17 60H29L31 72L27 90H19L15 72L17 60Z" fill="#f0d77b" fill-opacity="0.28"/>
+                <circle cx="23" cy="74" r="4" fill="#f0d77b" fill-opacity="0.85"/>
+                <path d="M14 96H32L27 104H19L14 96Z" fill="#d7b64a" fill-opacity="0.85"/>
+                <line x1="23" y1="104" x2="23" y2="116" stroke="#d7b64a" stroke-width="1.4"/>
+                <circle cx="23" cy="119" r="2.5" fill="#f0d77b"/>
+            </svg>
+        </div>
+        <div class="lantern-wrap right">
+            <svg width="42" height="112" viewBox="0 0 46 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="23" y1="0" x2="23" y2="32" stroke="#d7b64a" stroke-width="1.4" stroke-dasharray="2 2"/>
+                <circle cx="23" cy="35" r="3.5" stroke="#d7b64a" stroke-width="1.4"/>
+                <path d="M15 44C15 40 18.5 38 23 38C27.5 38 31 40 31 44H15Z" fill="#d7b64a" fill-opacity="0.85"/>
+                <path d="M11 44H35L39 56L33 86H13L7 56L11 44Z" fill="#5e1b24" fill-opacity="0.85" stroke="#d7b64a" stroke-width="1.5"/>
+                <path d="M17 50H29L31 62L27 80H19L15 62L17 50Z" fill="#f0d77b" fill-opacity="0.28"/>
+                <circle cx="23" cy="64" r="4" fill="#f0d77b" fill-opacity="0.85"/>
+                <path d="M14 86H32L27 94H19L14 86Z" fill="#d7b64a" fill-opacity="0.85"/>
+                <line x1="23" y1="94" x2="23" y2="106" stroke="#d7b64a" stroke-width="1.4"/>
+                <circle cx="23" cy="109" r="2.5" fill="#f0d77b"/>
+            </svg>
+        </div>
+    </div>
 
     <div class="page-container">
         <!-- Header -->
@@ -551,6 +686,9 @@
             </div>
 
             <div class="ramadan-bismillah">﴿ وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ ﴾</div>
+            <div class="ramadan-divider" aria-hidden="true">
+                <i class="fa-solid fa-star-and-crescent" style="font-size: 0.9rem;"></i>
+            </div>
             <h1 class="hero-title">قرعة الفوز بـ <span>عمرة رمضان المبارك</span></h1>
             <p class="hero-subtitle">
                 مبادرة شركة البرلسي لإتاحة الفرصة لضيوف الرحمن لأداء مناسك العمرة في شهر رمضان المبارك. سجّل بياناتك بدقة للدخول في السحب الرسمي.
@@ -625,7 +763,7 @@
                         </div>
                         <div>
                             <div class="ticket-detail-label">حالة الطلب</div>
-                            <div class="ticket-detail-val" id="ticketStatus" style="color: #4ade80;">{{ $existingRegistration->status_label ?? 'مؤهل للقرعة' }}</div>
+                            <div class="ticket-detail-val" id="ticketStatus" style="color: var(--gold-light);">{{ $existingRegistration->status_label ?? 'مؤهل للقرعة' }}</div>
                         </div>
                         <div>
                             <div class="ticket-detail-label">تاريخ التسجيل</div>
