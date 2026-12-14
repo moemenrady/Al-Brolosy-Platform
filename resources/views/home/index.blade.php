@@ -476,5 +476,6 @@
     @include('home.sections.visionaries-section')
     @include('home.sections.join-team')
     @include('home.sections.search')
+    @include('home.sections.top-achievers')
 
 @endsection

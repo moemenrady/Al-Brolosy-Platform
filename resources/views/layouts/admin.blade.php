@@ -529,6 +529,15 @@
                 </a>
             </li>
 
+            <li class="menu-item {{ request()->routeIs('admin.top-achievers.*') ? 'active' : '' }}">
+                <a href="{{ route('admin.top-achievers.index') }}" class="menu-link" style="color: var(--gold); font-weight: 700;">
+                    <div class="menu-title">
+                        <i class="fa-solid fa-award menu-icon" style="color: var(--gold);"></i>
+                        <span>Top Achievers ✦</span>
+                    </div>
+                </a>
+            </li>
+
             <div class="menu-divider"></div>
 
             <li class="menu-item has-submenu {{ request()->routeIs('admin.projects.*', 'admin.units.*', 'admin.sectors.*', 'admin.payment-plans.*') ? 'open active' : '' }}">

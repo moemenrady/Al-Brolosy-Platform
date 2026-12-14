@@ -26,3 +26,4 @@ require __DIR__ . '/admin-projects.php';
 require __DIR__ . '/founders.php';
 require __DIR__ . '/contact.php';
 require __DIR__ . '/umrah.php';
+require __DIR__ . '/top-achievers.php';

@@ -85,6 +85,14 @@ class HomeController extends Controller
       ->where('is_active', true)
       ->find(1);
 
+    $topAchieversMeta = \App\Models\TopAchieverEmployee::departmentsMeta();
+    $allActiveAchievers = \App\Models\TopAchieverEmployee::active()
+      ->orderedForRanking()
+      ->get();
+    $topAchieversByDept = collect($topAchieversMeta)
+      ->mapWithKeys(fn ($meta, $dept) => [$dept => $allActiveAchievers->where('department', $dept)->take(5)->values()])
+      ->filter(fn ($items) => $items->isNotEmpty());
+
     return view('home.index', compact(
       'offers',
       'sectors',
@@ -97,7 +105,9 @@ class HomeController extends Controller
       'currentTheme',
       'unitTypes',
       'client',
-      'focusedProject'
+      'focusedProject',
+      'topAchieversMeta',
+      'topAchieversByDept'
     ));
   }
 

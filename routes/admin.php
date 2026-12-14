@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\ConciergeStepController;
 use App\Http\Controllers\Admin\SmartCardController;
 use App\Http\Controllers\Admin\AssetController;
 use App\Http\Controllers\Admin\UmrahController;
+use App\Http\Controllers\Admin\TopAchieverController;
 use App\Http\Controllers\ClientInterestController;
 use Illuminate\Support\Facades\Route;
 
@@ -117,5 +118,13 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->name('admin.')->group(fun
     Route::get('umrah/export', [UmrahController::class, 'export'])->name('umrah.export');
     Route::patch('umrah/{registration}/status', [UmrahController::class, 'updateStatus'])->name('umrah.status');
     Route::delete('umrah/{registration}', [UmrahController::class, 'destroy'])->name('umrah.destroy');
+
+    // إدارة Top Achievers
+    Route::get('top-achievers', [TopAchieverController::class, 'index'])->name('top-achievers.index');
+    Route::post('top-achievers', [TopAchieverController::class, 'store'])->name('top-achievers.store');
+    Route::post('top-achievers/toggle-voting', [TopAchieverController::class, 'toggleVoting'])->name('top-achievers.toggle-voting');
+    Route::post('top-achievers/reset-votes', [TopAchieverController::class, 'resetVotes'])->name('top-achievers.reset-votes');
+    Route::patch('top-achievers/{employee}', [TopAchieverController::class, 'update'])->name('top-achievers.update');
+    Route::delete('top-achievers/{employee}', [TopAchieverController::class, 'destroy'])->name('top-achievers.destroy');
 });
 
